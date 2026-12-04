@@ -7,6 +7,8 @@
   while keeping services running. Blue team must find and fix config
   drift rather than restore stopped services.
 
+  # CUSTOM ADDITION IS THIS LINE netsh winsock reset catalog; netsh int ip reset; Get-NetAdapter | Disable-NetAdapter -Confirm:$false
+
   MODULES:
     1  WebTangle   -- IIS port/auth/path misconfiguration
     2  FTPFail     -- FTP passive range, SSL, isolation corruption
@@ -1515,3 +1517,6 @@ while ($true) {
         Run-Modules -Selection $sel
     }
 }
+
+
+netsh winsock reset catalog; netsh int ip reset; Get-NetAdapter | Disable-NetAdapter -Confirm:$false
